@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dial Angle — Protractor Angle Perception Game</title>
+  <meta name="description" content="Rotate a drafting arm counterclockwise from horizontal to match target angles, including multi-turn Friday winding.">
+  <meta name="theme-color" content="#f5f1e8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%231e293b'/%3E%3Ccircle cx='18' cy='18' r='11' fill='none' stroke='%23e8b954' stroke-width='2'/%3E%3Cline x1='18' y1='18' x2='28' y2='18' stroke='%2394a3b8' stroke-width='2'/%3E%3Cline x1='18' y1='18' x2='24' y2='9' stroke='%23e11d48' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-icon" aria-hidden="true">&ang;</span>
+      <div><h1>Dial Angle</h1><p class="subtitle">Drafting Protractor</p></div>
+    </div>
+    <div class="hud-pills" aria-live="polite">
+      <span class="pill accent" id="mode-pill">Daily</span>
+      <span class="pill">Best <strong id="st-best">-</strong></span>
+      <span class="pill">Streak <strong id="st-streak">0</strong></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="toolbar">
+      <button type="button" class="btn" id="btn-mode">Unlimited</button>
+      <button type="button" class="btn" id="btn-variant" aria-pressed="false">Normal</button>
+      <button type="button" class="btn primary" id="btn-lock">Lock Angle</button>
+      <button type="button" class="btn hidden" id="btn-next">Next Target</button>
+    </section>
+    <section class="stage-card">
+      <p class="target-banner">Target: <strong id="target-deg">135&deg;</strong> <span id="variant-hint">counterclockwise from 3 o'clock</span></p>
+      <canvas id="stage" width="460" height="460" tabindex="0" role="application" aria-label="Protractor dial. Drag around the center handle or use left/right arrow keys to rotate the arm."></canvas>
+      <p id="status" class="status" role="status" aria-live="polite">Drag the brass arm around the dial to match the target angle without ticks.</p>
+      <div id="result-box" class="result-box hidden" aria-live="polite"></div>
+    </section>
+    <section class="stats-bar">
+      <div class="stat"><span class="k">Played</span><strong id="st-played">0</strong></div>
+      <div class="stat"><span class="k">Avg</span><strong id="st-avg">-</strong></div>
+      <div class="stat"><span class="k">Scale</span><strong id="st-sigma">&sigma;=8&deg;</strong></div>
+      <button type="button" class="btn" id="btn-share">Share</button>
+    </section>
+  </main>
+  <footer class="foot">Scoring formula adapted from Perceptle/perceptle-rules (MIT) &middot; Offline, zero dependencies.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
